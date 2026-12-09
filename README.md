@@ -1,4 +1,4 @@
-# Crystal People (Lite)
+# Monthly Team Performance Review & Check-In
 
 A simple tool for monthly performance check-ins. A manager scores team members every month, and each employee can see their own scores and feedback in a timeline. It also uses AI to make the feedback clearer and easier to understand.
 
