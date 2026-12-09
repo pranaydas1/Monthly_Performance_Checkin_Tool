@@ -1,87 +1,128 @@
 # Monthly Team Performance Review & Check-In
 
-A simple tool for monthly performance check-ins. A manager scores team members every month, and each employee can see their own scores and feedback in a timeline. It also uses AI to make the feedback clearer and easier to understand.
+# Monthly Team Performance Review & Check-In
 
-**Live link:** https://monthly-performance-checkin-tool-evqlpw9a5-pranaydas1s-projects.vercel.app/
+This is a basic solution which allows a manager to rate employees on a monthly basis. Staff can then view their own ratings and comments in date order. Artificial intelligence is used to enhance the analysis given to members of staff.
+
+Live link: https://monthly-performance-checkin-tool-evqlpw9a5-pranaydas1s-projects.vercel.app/
 
 ## Try it
 
-Use these demo logins. The password is the same for everyone.
+Log in using the following test details. All passwords are identical.
 
 | Role | Username | Password |
-|---|---|---|
-| Manager | `manager` | `pass123` |
-| Employee | `aarav` | `pass123` |
 
-There are 20 employees. Each username is the employee's first name in lowercase (diya, rohan, sneha and so on).
+|---|---|---|
+
+| Manager | manager | pass123 |
+
+| Employee | aarav | pass123 |
+
+There are 20 staff. Staff usernames are their first name in lower case (diya, rohan, sneha and so on).
 
 ## What it does
 
-**Manager**
-- Picks an employee and a month
-- Scores Output Quality, Attendance and Teamwork from 1 to 5
-- Writes a comment and saves the review
-- Sees who has not been reviewed yet this month
-- Can click "Check my feedback with AI" before saving
+Manager
 
-**Employee**
-- Sees all past reviews in a timeline, newest first
-- Can click "Summarise my progress" for a short plain-English summary
+Select a member of staff and month
+
+Rate staff for Output Quality, Attendance and Teamwork (out of 5)
+
+Type and save comments
+
+View staff that have not yet been reviewed for this month
+
+Also, optionally press ‘Check my feedback with AI’ prior to saving
+
+Employee
+
+View all previous reviews in date order (with most recent first)
+
+Press ‘Summarise my progress’ to obtain a concise, easily comprehensible analysis of development
 
 ## Built with
 
-- Next.js (React)
-- Supabase (database)
-- Groq API, `openai/gpt-oss-120b` model (free AI)
-- Vercel (hosting)
+Next.js (based on React)
+
+Supabase – database
+
+Groq API and ‘openai/gpt-oss-120b’ – free artificial intelligence
+
+Vercel – hosting
 
 ## Project structure
 
-- `app/page.js` : the screens (login, manager, employee)
-- `app/api/ai/route.js` : server code that talks to the AI
-- `lib/users.js` : the hardcoded users
-- `lib/supabase.js` : connects to the database
-- `supabase.sql` : creates the `reviews` table (one row per employee per month)
+Following are the files in our codebase;
+
+,app/page.js: containing pages (login, manager, employee)
+
+,app/api/ai/route.js: server functionality for interaction with AI
+
+,lib/users.js’: containing user details
+
+,’lib/supabase.js’: database interaction
+
+,’supabase.sql’: builds the’reviews’table (one per employee, per month)
 
 ## Run it on your computer
 
-1. Install Node.js and run `npm install` in the project folder.
-2. Create a free Supabase project, open the SQL Editor, and run `supabase.sql`. Then run this so the app can read and write:
-   ```sql
-   grant usage on schema public to anon, authenticated;
-   grant select, insert, update on table public.reviews to anon, authenticated;
-   grant usage, select on all sequences in schema public to anon, authenticated;
-   ```
-3. Get a free API key from console.groq.com.
-4. Copy `.env.local.example` to `.env.local` and fill in:
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=your project url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your supabase publishable key
-   GROQ_API_KEY=your groq key
-   ```
-5. Run `npm run dev` and open http://localhost:3000
+1. Install Node.js and navigate to your directory and enternpm install.
+
+2. Sign up for a free Supabase account and then open the SQL Editor. Executesupabase.sql’. Finally add the following SQL so that the application can interact with the database:
+
+,
+
+sql
+
+grantusageonschemapublictoanon, authenticated;
+
+grantselect,insert,updateontablepublic.reviewstoanon, authenticated;
+
+grantusage, selectonall sequencesinschemapublictoanon, authenticated;
+
+3.Retrieve a free API key from console.groq.com.
+
+4.Duplicate.env.local.example’to.env.local’and enter your details into it. Specifically:
+
+,
+
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-publishable-api-key
+
+GROQ_API_KEY=your-groq-api-key
+
+
+5.runnpm run devand then view http://localhost:3000
 
 ## Short note: why I used AI this way, and what I would improve
 
-**Why I used AI this way**
+Why I used AI this way
 
-I added AI in two places where it helps with understanding text, not as decoration.
+I applied AI in 2 areas to enhance my ability to analyse text.
 
-1. **Feedback checker for managers.** It reads the scores and the comment together. If they do not match (for example "great work" with all 1s), it says so. It also points out when a comment is too vague and suggests a clearer version. This improves the feedback before it is saved.
-2. **Progress summary for employees.** It takes the last 3 reviews and writes a short summary with one next step. Numbers alone do not tell a person what to do next.
+1.Feedback checker for managers.Analyses the ratings and text and identifies areas where the two do not agree e.g. where someone has only given 1s but still received good text. It will also identify highly generic text and suggest more specific alternatives. Thus enhancing the feedback.
 
-I did not use AI for "who has not been reviewed this month". That is a simple database check, and it is faster and more reliable without AI. The AI key stays on the server, so it is never exposed in the browser.
+2.Progress summary for employees.Analyses the most recent 3 appraisals and produces a summary along with an action point. Numerical data does not provide information regarding required actions.
 
-**What I would improve with more time**
+I did not apply AI to determine which members of staff have not been appraised this month. This is a basic database query and is both quicker and more accurate without AI. Furthermore, the AI key remains on the server and so is never seen in the browser.
 
-- Add real login with Supabase Auth and row-level security, so employees can only see their own reviews. Right now the passwords are hardcoded and the database rules are open.
-- Fix the feedback checker so it does not invent details (like "missed several days") when it rewrites a comment. It should leave blanks for the manager to fill in.
-- Save AI summaries so they are not generated on every click, and handle AI errors and limits better.
-- Add charts for score trends.
-- Let managers ask questions in plain English, like "who has not been reviewed this month?", using safe read-only queries.
-- Add tests.
+What I would improve with more time
 
-## Known limits
+-Implement Supabase Auth and row level security so staff can only view reviews for themselves. Currently passwords are hard-coded and database constraints are not in place.
 
-- This is a prototype. Hardcoded users and open database rules are not safe for real data.
-- The AI only looks at the 3 most recent reviews.
+-Change the feedback analysis so it does not add information (such as ‘been off sick for a number of days’) when analysing comments. Spaces should be provided for a manager to complete.
+
+-Cache AI analysis so it is not produced each time it is required. Also improve the handling of AI issues and constraints.
+
+-Include graph functionality to show how scores are changing.
+
+-Enable managers to use day-to-day language (for example ‘show me staff who have not been reviewed this month?’) to define queries that can then be safely executed.
+
+-Incorporate unit tests.
+
+## Limits
+
+-This is a proof of concept. As previously mentioned, using hard-coded accounts and non-existent database constraints is not suitable for genuine data.
+
+-The AI analyses just the most up-to-date 3 reviews.
