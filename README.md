@@ -1,7 +1,5 @@
 # Monthly Team Performance Review & Check-In
 
-# Monthly Team Performance Review & Check-In
-
 This is a basic solution which allows a manager to rate employees on a monthly basis. Staff can then view their own ratings and comments in date order. Artificial intelligence is used to enhance the analysis given to members of staff.
 
 Live link: https://monthly-performance-checkin-tool-evqlpw9a5-pranaydas1s-projects.vercel.app/
@@ -54,35 +52,35 @@ Vercel – hosting
 
 Following are the files in our codebase;
 
-,app/page.js: containing pages (login, manager, employee)
+app/page.js: containing pages (login, manager, employee)
 
-,app/api/ai/route.js: server functionality for interaction with AI
+app/api/ai/route.js: server functionality for interaction with AI
 
-,lib/users.js’: containing user details
+lib/users.js: containing user details
 
-,’lib/supabase.js’: database interaction
+lib/supabase.js: database interaction
 
-,’supabase.sql’: builds the’reviews’table (one per employee, per month)
+'supabase.sql': builds the 'reviews' table (one per employee, per month)
 
 ## Run it on your computer
 
-1. Install Node.js and navigate to your directory and enternpm install.
+1. Install Node.js and navigate to your directory and enter npm install.
 
-2. Sign up for a free Supabase account and then open the SQL Editor. Executesupabase.sql’. Finally add the following SQL so that the application can interact with the database:
+2. Sign up for a free Supabase account and then open the SQL Editor. Execute supabase.sql. Finally add the following SQL so that the application can interact with the database:
 
 ,
 
 sql
 
-grantusageonschemapublictoanon, authenticated;
+grant usage on schema public to anon, authenticated;
 
-grantselect,insert,updateontablepublic.reviewstoanon, authenticated;
+grant select, insert, update on table public.reviews to anon, authenticated;
 
-grantusage, selectonall sequencesinschemapublictoanon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
 
 3.Retrieve a free API key from console.groq.com.
 
-4.Duplicate.env.local.example’to.env.local’and enter your details into it. Specifically:
+4. Duplicate .env.local.example to .env.local and enter your details into it. Specifically:
 
 ,
 
@@ -93,7 +91,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-publishable-api-key
 GROQ_API_KEY=your-groq-api-key
 
 
-5.runnpm run devand then view http://localhost:3000
+5. Run npm run dev and then view http://localhost:3000
 
 ## Short note: why I used AI this way, and what I would improve
 
@@ -109,20 +107,20 @@ I did not apply AI to determine which members of staff have not been appraised t
 
 What I would improve with more time
 
--Implement Supabase Auth and row level security so staff can only view reviews for themselves. Currently passwords are hard-coded and database constraints are not in place.
+- Implement Supabase Auth and row level security so staff can only view reviews for themselves. Currently passwords are hard-coded and database constraints are not in place.
 
--Change the feedback analysis so it does not add information (such as ‘been off sick for a number of days’) when analysing comments. Spaces should be provided for a manager to complete.
+- Change the feedback analysis so it does not add information (such as ‘been off sick for a number of days’) when analysing comments. Spaces should be provided for a manager to complete.
 
--Cache AI analysis so it is not produced each time it is required. Also improve the handling of AI issues and constraints.
+- Cache AI analysis so it is not produced each time it is required. Also improve the handling of AI issues and constraints.
 
--Include graph functionality to show how scores are changing.
+- Include graph functionality to show how scores are changing.
 
--Enable managers to use day-to-day language (for example ‘show me staff who have not been reviewed this month?’) to define queries that can then be safely executed.
+- Enable managers to use day-to-day language (for example ‘show me staff who have not been reviewed this month?’) to define queries that can then be safely executed.
 
--Incorporate unit tests.
+- Incorporate unit tests.
 
 ## Limits
 
--This is a proof of concept. As previously mentioned, using hard-coded accounts and non-existent database constraints is not suitable for genuine data.
+- This is a proof of concept. As previously mentioned, using hard-coded accounts and non-existent database constraints is not suitable for genuine data.
 
--The AI analyses just the most up-to-date 3 reviews.
+- The AI analyses just the most up-to-date 3 reviews.
